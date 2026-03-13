@@ -6,12 +6,73 @@ const startBtn = document.getElementById("start-btn");
 const stopBtn = document.getElementById("stop-btn");
 const resetBtn = document.getElementById("reset-btn");
 const fullscreenBtn = document.getElementById("fullscreen-btn");
+const installBtn = document.getElementById("install-btn");
 const statusEl = document.getElementById("status");
 
 let definedDurationSeconds = 10 * 60;
 let remainingSeconds = definedDurationSeconds;
 let timerId = null;
 let audioContext = null;
+let deferredInstallPrompt = null;
+
+function isStandaloneMode() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true
+  );
+}
+
+function setInstallButtonVisibility(isVisible) {
+  if (!installBtn) {
+    return;
+  }
+
+  installBtn.hidden = !isVisible;
+  installBtn.disabled = !isVisible;
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.warn("Service worker registration failed:", error);
+    });
+  });
+}
+
+function setupInstallPrompt() {
+  if (!installBtn || isStandaloneMode()) {
+    setInstallButtonVisibility(false);
+    return;
+  }
+
+  setInstallButtonVisibility(false);
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    setInstallButtonVisibility(true);
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      return;
+    }
+
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    setInstallButtonVisibility(false);
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    setInstallButtonVisibility(false);
+    setStatus("App installed");
+  });
+}
 
 function ensureAudioReady() {
   if (!audioContext) {
@@ -163,3 +224,5 @@ fullscreenBtn.addEventListener("click", async () => {
 
 updateDisplay();
 setStatus("Ready");
+registerServiceWorker();
+setupInstallPrompt();

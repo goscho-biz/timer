@@ -1,0 +1,26 @@
+{
+  "name": "Presentation Timer",
+  "short_name": "Timer",
+  "description": "Fullscreen countdown timer for talks and presentations with a large mm:ss display.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1b33",
+  "theme_color": "#0c1b33",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

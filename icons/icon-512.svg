@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Presentation Timer icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#133a5c" />
+      <stop offset="100%" stop-color="#0c1b33" />
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="152" fill="none" stroke="#f8fbff" stroke-width="30" />
+  <line x1="256" y1="256" x2="256" y2="157" stroke="#f6ad28" stroke-width="30" stroke-linecap="round" />
+  <line x1="256" y1="256" x2="340" y2="256" stroke="#f6ad28" stroke-width="30" stroke-linecap="round" />
+  <circle cx="256" cy="256" r="20" fill="#f6ad28" />
+</svg>

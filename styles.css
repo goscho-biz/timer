@@ -149,6 +149,15 @@ input[type="number"]:focus {
   background: var(--accent-strong);
 }
 
+.btn-install {
+  background: rgba(246, 173, 40, 0.22);
+  border: 1px solid rgba(246, 173, 40, 0.5);
+}
+
+.btn-install:hover {
+  background: rgba(246, 173, 40, 0.35);
+}
+
 .status {
   min-height: 1.2em;
   margin: 0.8rem 0 0;

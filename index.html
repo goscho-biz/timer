@@ -14,6 +14,10 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Presentation Timer" />
     <meta name="theme-color" content="#0c1b33" />
+    <meta name="application-name" content="Presentation Timer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Presentation Timer" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Presentation Timer" />
@@ -21,6 +25,7 @@
       property="og:description"
       content="A fullscreen, distance-readable countdown timer for presentations and talks."
     />
+    <meta property="og:url" content="https://goscho-biz.github.io/timer/" />
     <meta property="og:image" content="favicon.svg" />
     <meta property="og:locale" content="en_US" />
 
@@ -30,14 +35,18 @@
       name="twitter:description"
       content="Set mm:ss, start, stop, reset, and run your presentation with a clear fullscreen countdown."
     />
+    <meta name="twitter:url" content="https://goscho-biz.github.io/timer/" />
     <meta name="twitter:image" content="favicon.svg" />
     <title>Presentation Timer</title>
+    <link rel="canonical" href="https://goscho-biz.github.io/timer/" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -81,6 +90,7 @@
           <button type="button" id="stop-btn" class="btn">Stop</button>
           <button type="button" id="reset-btn" class="btn">Reset</button>
           <button type="button" id="fullscreen-btn" class="btn">Fullscreen</button>
+          <button type="button" id="install-btn" class="btn btn-install" hidden>Install</button>
         </div>
 
         <p id="status" class="status" aria-live="polite"></p>
