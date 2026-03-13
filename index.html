@@ -20,7 +20,7 @@
         <div class="time" id="time" aria-live="polite" aria-atomic="true">10:00</div>
 
         <form id="duration-form" class="duration-form" autocomplete="off">
-          <label for="duration-minutes">Duration (minutes)</label>
+          <label for="duration-minutes">Duration (mm:ss)</label>
           <div class="duration-input-wrap">
             <input
               id="duration-minutes"
@@ -30,6 +30,17 @@
               max="999"
               inputmode="numeric"
               value="10"
+              required
+            />
+            <span class="duration-separator" aria-hidden="true">:</span>
+            <input
+              id="duration-seconds"
+              name="duration-seconds"
+              type="number"
+              min="0"
+              max="59"
+              inputmode="numeric"
+              value="0"
               required
             />
             <button type="submit" class="btn">Set</button>

@@ -88,6 +88,12 @@ body {
   align-items: center;
 }
 
+.duration-separator {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
 input[type="number"] {
   width: clamp(90px, 18vw, 150px);
   border: 1px solid var(--panel-border);

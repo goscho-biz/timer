@@ -1,6 +1,7 @@
 const timeEl = document.getElementById("time");
 const durationForm = document.getElementById("duration-form");
 const durationInput = document.getElementById("duration-minutes");
+const durationSecondsInput = document.getElementById("duration-seconds");
 const startBtn = document.getElementById("start-btn");
 const stopBtn = document.getElementById("stop-btn");
 const resetBtn = document.getElementById("reset-btn");
@@ -113,23 +114,32 @@ function resetTimer() {
   setStatus("Timer reset");
 }
 
-durationForm.addEventListener("submit", (event) => {
-  ensureAudioReady();
+function normalizeDurationInputs(totalSeconds) {
+  const safeSeconds = Math.max(0, Math.floor(totalSeconds));
+  const normalizedMinutes = Math.floor(safeSeconds / 60);
+  const normalizedSeconds = safeSeconds % 60;
 
+  durationInput.value = String(normalizedMinutes);
+  durationSecondsInput.value = String(normalizedSeconds);
+}
+
+durationForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const rawMinutes = Number.parseInt(durationInput.value, 10);
+  const rawSeconds = Number.parseInt(durationSecondsInput.value, 10);
 
-  if (Number.isNaN(rawMinutes) || rawMinutes < 0) {
-    setStatus("Enter a valid number of minutes");
+  if (Number.isNaN(rawMinutes) || Number.isNaN(rawSeconds) || rawMinutes < 0 || rawSeconds < 0) {
+    setStatus("Enter a valid duration (mm:ss)");
     return;
   }
 
-  definedDurationSeconds = rawMinutes * 60;
+  definedDurationSeconds = rawMinutes * 60 + rawSeconds;
+  normalizeDurationInputs(definedDurationSeconds);
   remainingSeconds = definedDurationSeconds;
   stopTimer(true);
   updateDisplay();
-  setStatus(`Duration set to ${rawMinutes} minute${rawMinutes === 1 ? "" : "s"}`);
+  setStatus(`Duration set to ${formatTime(definedDurationSeconds)}`);
 });
 
 startBtn.addEventListener("click", startTimer);
