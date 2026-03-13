@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentation Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="timer-panel" aria-label="Timer display and controls">
+        <h1 class="title">Presentation Timer</h1>
+
+        <div class="time" id="time" aria-live="polite" aria-atomic="true">10:00</div>
+
+        <form id="duration-form" class="duration-form" autocomplete="off">
+          <label for="duration-minutes">Duration (minutes)</label>
+          <div class="duration-input-wrap">
+            <input
+              id="duration-minutes"
+              name="duration-minutes"
+              type="number"
+              min="0"
+              max="999"
+              inputmode="numeric"
+              value="10"
+              required
+            />
+            <button type="submit" class="btn">Set</button>
+          </div>
+        </form>
+
+        <div class="controls" role="group" aria-label="Timer controls">
+          <button type="button" id="start-btn" class="btn btn-primary">Start</button>
+          <button type="button" id="stop-btn" class="btn">Stop</button>
+          <button type="button" id="reset-btn" class="btn">Reset</button>
+          <button type="button" id="fullscreen-btn" class="btn">Fullscreen</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
