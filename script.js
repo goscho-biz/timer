@@ -22,6 +22,7 @@ function ensureAudioReady() {
   if (audioContext.state === "suspended") {
     audioContext.resume().catch(() => {
       // If resume fails, we still keep the timer functional.
+      console.warn("Audio context could not be resumed. Beep sound will not work.");
     });
   }
 }
@@ -59,7 +60,7 @@ function beepAtEnd() {
 
   const now = audioContext.currentTime;
 
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < 9; i += 1) {
     const osc = audioContext.createOscillator();
     const gain = audioContext.createGain();
 
