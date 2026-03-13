@@ -37,7 +37,7 @@ body {
 }
 
 .timer-panel {
-  width: min(1100px, 98vw);
+  width: min(2300px, 98vw);
   border: 1px solid var(--panel-border);
   border-radius: 26px;
   background: var(--panel);
@@ -57,7 +57,7 @@ body {
 
 .time {
   font-weight: 700;
-  font-size: clamp(4rem, 22vw, 18rem);
+  font-size: clamp(6rem, min(28vw, 58vh), 50rem);
   letter-spacing: 0.05em;
   line-height: 0.92;
   font-variant-numeric: tabular-nums;
